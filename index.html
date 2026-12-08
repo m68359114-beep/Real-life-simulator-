@@ -13,39 +13,41 @@
   <canvas id="world" aria-label="عالم اللعبة ثلاثي الأبعاد"></canvas>
   <div class="world-vignette" aria-hidden="true"></div>
   <section class="start-screen" id="startScreen">
-    <div class="start-art" aria-hidden="true"></div>
     <div class="start-content">
       <p class="eyebrow">حياة جديدة، حكايتك أنت</p>
       <h1>محاكي<br><span>الحياة الواقعية</span></h1>
-      <p class="intro">ابدأ يومك في بلدة تنبض بالحياة. اعمل، استكشف، قد سيارتك وابنِ مستقبلك خطوة بخطوة.</p>
-      <nav class="menu-grid" aria-label="القائمة الرئيسية">
-        <button class="button primary wide" id="startButton">ابدأ اللعبة <span aria-hidden="true">←</span></button>
-        <button class="button" id="settingsButton">⚙ الإعدادات</button>
-        <button class="button" id="helpButton">؟ مساعدة</button>
-      </nav>
-      <p class="footnote">مؤيد · حفظ تلقائي · اللعب الأفقي مُفضّل</p>
+      <p class="intro">ابدأ يومك في بلدة تنبض بالحياة. اعمل، استكشف، وقد سيارتك وابنِ مستقبلك.</p>
+      <button class="button primary wide" id="startButton" type="button" onclick="window.startGame()">ابدأ اللعبة <span aria-hidden="true">←</span></button>
+      <p class="footnote">WASD أو عصا التحكم للحركة · E للتفاعل · اللعب الأفقي مُفضّل</p>
     </div>
   </section>
   <header class="topbar" id="topbar" hidden>
-    <div class="player-chip"><span class="avatar">م</span><span>مؤيد</span></div>
-    <div class="stats" aria-live="polite">
-      <div class="stat">الرصيد<b id="money">$250</b></div><div class="stat">الوقت<b id="clock">08:00</b></div>
-      <div class="stat">الطقس<b id="weather">☀ مشمس</b></div><div class="stat">الصحة<b id="health">❤ 100</b></div>
-      <div class="stat">الجوع<b id="hunger">🍽 100</b></div><div class="stat">السعادة<b id="happiness">☺ 100</b></div>
-    </div>
+    <div class="stats" aria-live="polite"><div class="stat">الرصيد<b id="money">$250</b></div><div class="stat">الوقت<b id="clock">08:00</b></div><div class="stat">الصحة<b id="health">❤ 100</b></div></div>
     <div class="top-actions"><button class="icon-button" id="mapButton" aria-label="الخريطة">⌖</button><button class="icon-button" id="saveButton" aria-label="حفظ">💾</button><button class="icon-button" id="pauseButton" aria-label="القائمة">Ⅱ</button></div>
   </header>
   <div class="crosshair" id="crosshair" aria-hidden="true"></div>
   <div class="interaction-prompt" id="interactionPrompt" hidden><strong id="nearbyName"></strong><span>اضغط E أو زر التفاعل</span></div>
-  <div class="keyboard-hint" id="keyboardHint">WASD حركة · اسحب للنظر · E تفاعل · Shift ركض</div>
+  <div class="keyboard-hint">WASD حركة · اسحب للنظر · E تفاعل · Shift ركض</div>
   <div class="joystick" id="joystick" aria-label="عصا الحركة"><div class="joystick-knob" id="joystickKnob"></div></div>
   <div class="look-pad" id="lookPad" aria-label="اسحب للنظر"></div>
-  <div class="turn-controls" aria-label="أزرار التفاف"><button id="turnLeft" aria-label="التفاف يسار">↶</button><button id="turnRight" aria-label="التفاف يمين">↷</button></div>
+  <div class="turn-controls"><button id="turnLeft" aria-label="التفاف يسار">↶</button><button id="turnRight" aria-label="التفاف يمين">↷</button></div>
   <button class="action-button" id="actionButton" aria-label="تفاعل">E</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div class="rotate-notice" id="rotateNotice"><div><span>📱 ↻</span><strong>أدر هاتفك للوضع الأفقي</strong><p>اللعب الأفقي يمنحك رؤية أوسع وتحكماً أسهل.</p></div></div>
+  <div class="rotate-notice" id="rotateNotice"><div><span>📱 ↻</span><strong>أدر هاتفك للوضع الأفقي</strong><p>يمكنك اللعب باللمس أو لوحة المفاتيح.</p></div></div>
   <section class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" hidden></section>
 </main>
+<script>
+  // Keep the start control responsive even while the 3D module is downloading.
+  window.__gameStarted = false;
+  window.startGame = function () {
+    if (window.__gameStarted) return;
+    window.__gameStarted = true;
+    document.getElementById('startScreen').hidden = true;
+    document.getElementById('topbar').hidden = false;
+    document.getElementById('crosshair').style.display = 'block';
+    window.dispatchEvent(new Event('game-start'));
+  };
+</script>
 <script type="module" src="./game.js"></script>
 </body>
 </html>
